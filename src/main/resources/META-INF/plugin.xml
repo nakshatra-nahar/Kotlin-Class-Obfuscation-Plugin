@@ -1,0 +1,38 @@
+<idea-plugin>
+    <id>com.obfuscation.kotlin-class-obfuscation</id>
+    <name>Kotlin Class Obfuscation</name>
+    <version>1.0.0</version>
+    <vendor email="support@example.com" url="https://example.com">Obfuscation Plugin</vendor>
+
+    <description><![CDATA[
+    A plugin that obfuscates Kotlin classes by renaming private properties, constructor parameters,
+    function parameters, and local variables to short placeholder names while preserving code correctness.
+    ]]></description>
+
+    <change-notes><![CDATA[
+    Initial release:
+    - Obfuscate private properties, constructor parameters, function parameters, and local variables
+    - Preserve public members, overridden members, and external references
+    - Support for nested classes with separate scopes
+    ]]></change-notes>
+
+    <idea-version since-build="232" until-build="242.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.kotlin</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+    </extensions>
+
+    <actions>
+        <action id="ObfuscateClassAction"
+                class="action.ObfuscateClassAction"
+                text="Obfuscate Class"
+                description="Obfuscate the current Kotlin class by renaming private members to placeholder names">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="CodeMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt O"/>
+        </action>
+    </actions>
+</idea-plugin>
+
